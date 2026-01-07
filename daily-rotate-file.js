@@ -98,6 +98,10 @@ const DailyRotateFile = function(options) {
             audit_hash_type: options.auditHashType ? options.auditHashType : "sha256"
         });
 
+        this.logStream.on("error", (error) => {
+            this.emit("error", error);
+        });
+
         this.logStream.on("new", (newFile) => {
             this.emit("new", newFile);
         });
