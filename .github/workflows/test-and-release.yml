@@ -41,8 +41,14 @@ jobs:
       - name: Install dependencies
         run: npm ci --ignore-scripts
 
-      - name: Install winston@3 peer dependency
-        run: npm install --no-save winston@3
+      # The latest diagnostics chain uses syntax unavailable on Node 14 and requires Node 18+.
+      - name: Install a compatible Winston 3 peer on Node 14 and 16
+        if: matrix.node-version == '14.x' || matrix.node-version == '16.x'
+        run: npm install --no-save --ignore-scripts winston@3.17.0 @dabh/diagnostics@2.0.3
+
+      - name: Install the latest Winston 3 peer on Node 18 and newer
+        if: matrix.node-version != '14.x' && matrix.node-version != '16.x'
+        run: npm install --no-save --ignore-scripts winston@3
 
       - run: npm test
 
